@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boutique de Junior</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #140d10; color: #f6eef1; }
+  main { max-width: 880px; margin: 0 auto; padding: 72px 24px; }
+  h1 { font-size: 3rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+  p.lead { color: #c9b4bc; margin: 0 0 40px; font-size: 1.15rem; }
+  ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  li { background: #22161b; border: 1px solid #3a2730; border-radius: 14px; padding: 20px; }
+  li b { display: block; font-size: 1.1rem; margin-bottom: 6px; }
+  li span { color: #e88aa6; font-size: .95rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Boutique de Junior</h1>
+  <p class="lead">Pagnes, sacs et sandales · livraison partout en RDC</p>
+  <ul id="produits"></ul>
+</main>
+<script>
+fetch("/api/produits").then(r => r.json()).then(ps => {
+  document.getElementById("produits").innerHTML = ps.map(p =>
+    `<li><b>${p.nom}</b><span>Expédié depuis ${p.ville} · ${p.stock} en stock</span></li>`).join("");
+});
+</script>
+</body>
+</html>

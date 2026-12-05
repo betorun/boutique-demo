@@ -1,0 +1,9 @@
+{
+  "name": "boutique-demo",
+  "version": "1.0.0",
+  "description": "Boutique de démonstration déployée sur Bisorun",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}
